@@ -32,10 +32,16 @@ jobs:
       with:
         name: Logs
         path: logs/
+    - name: Upload Extent Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+          name: ExtentReport
+          path: reports/
         
     - name: Publish Test Report
       if: always()
-      uses: dorny/test-repoter@v1
+      uses: dorny/test-reporter@v1
       with:
           name: TestNG Results
           path: target/surefire-reports/junitreports/TEST-*.xml
