@@ -14,10 +14,10 @@ public class BaseService {
 	private static final String BASE_URL="https://swift.techwithjatin.com/";
 	private RequestSpecification requestSpecification;
 	
-	/*static{
+	static{
 		RestAssured.filters(new LoggingFilter());
 	}
-	*/
+	
 	public BaseService() {
 		requestSpecification=given().baseUri(BASE_URL);
 	}
